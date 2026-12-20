@@ -333,7 +333,7 @@ function viewSetup() {
   });
 
   return h('div', null,
-    h('div', { class: 'top' }, h('h1', { class: 'grow' }, 'Tin Mừng theo Thánh Gioan'), iconBtn(GEAR, 'Cài đặt', function () { S.screen = 'settings'; render(); }, true)),
+    h('div', { class: 'top' }, h('h1', { class: 'grow' }, 'Trắc Nghiệm Tin Mừng theo Thánh Gioan'), iconBtn(GEAR, 'Cài đặt', function () { S.screen = 'settings'; render(); }, true)),
     h('p', { class: 'muted' }, 'Bộ câu hỏi: ' + B.questions.length + ' câu, ' + B.topics.length + ' mục'),
     B.errors.length ? h('details', { class: 'warnbox' },
       h('summary', null, B.errors.length + ' câu bị loại do lỗi dữ liệu'),
