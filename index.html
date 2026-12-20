@@ -603,7 +603,10 @@ function viewResult() {
 }
 
 /* ================= Vẽ giao diện ================= */
+var lastScreen = '';
 function render() {
+  var same = S.screen === lastScreen;
+  var y = same ? window.scrollY : 0;
   var v;
   if (S.screen === 'setup') v = viewSetup();
   else if (S.screen === 'settings') v = viewSettings();
@@ -611,7 +614,9 @@ function render() {
   else if (S.screen === 'result') v = viewResult();
   else return;
   app.replaceChildren(v);
-  if (S.screen !== 'quiz') window.scrollTo(0, 0);
+  lastScreen = S.screen;
+  if (!same && S.screen !== 'quiz') window.scrollTo(0, 0);
+  else if (same && S.screen !== 'quiz') window.scrollTo(0, y);
 }
 
 /* ================= Khởi động ================= */
